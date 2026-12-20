@@ -88,7 +88,7 @@ Note: Render's free disk is temporary, so uploaded images vanish on restart or r
 | Expo Go says incompatible SDK | Update Expo Go, or use the development build (section 5) |
 | Port already in use | Change PORT in `.env` and in `config.js` |
 
-## 8. Open directly + chat from anywhere (Khed to Kolhapur)
+## 8. Open directly + chat from anywhere 
 Expo Go + `npx expo start` only works on the same Wi-Fi and needs your PC running. To fix that, put the server online and install a real APK:
 1. Atlas: free M0 cluster, create a database user, Network Access > allow 0.0.0.0/0, copy the connection string and put `/chatapp` before the `?`. All chat history is stored here permanently.
 2. Render: push the project to GitHub, New > Blueprint (uses `render.yaml`) or New > Web Service with Root Directory `server`. Set `MONGO_URI` to the Atlas string. Open `https://YOUR-APP.onrender.com/health` and confirm it shows `{"ok":true}`.
