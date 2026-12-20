@@ -7,7 +7,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR-APP.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://pebble-server-8b63.onrender.com"
       }
     },
     "preview": {
@@ -16,7 +16,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR-APP.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://pebble-server-8b63.onrender.com"
       }
     }
   }
