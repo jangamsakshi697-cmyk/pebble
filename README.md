@@ -88,13 +88,5 @@ Note: Render's free disk is temporary, so uploaded images vanish on restart or r
 | Expo Go says incompatible SDK | Update Expo Go, or use the development build (section 5) |
 | Port already in use | Change PORT in `.env` and in `config.js` |
 
-## 8. Open directly + chat from anywhere 
-Expo Go + `npx expo start` only works on the same Wi-Fi and needs your PC running. To fix that, put the server online and install a real APK:
-1. Atlas: free M0 cluster, create a database user, Network Access > allow 0.0.0.0/0, copy the connection string and put `/chatapp` before the `?`. All chat history is stored here permanently.
-2. Render: push the project to GitHub, New > Blueprint (uses `render.yaml`) or New > Web Service with Root Directory `server`. Set `MONGO_URI` to the Atlas string. Open `https://YOUR-APP.onrender.com/health` and confirm it shows `{"ok":true}`.
-3. Put that https URL in `client/eas.json` (both `EXPO_PUBLIC_API_URL` lines) and `client/src/config.js`.
-4. Build: `cd client`, then `npx eas-cli@latest build --profile preview --platform android`.
-5. Send the APK link to your friend. Both of you install it; it opens like a normal app, no QR, no terminal.
-6. In the app, search your friend by name or email to start a chat.
 
 Render's free plan sleeps after ~15 minutes idle, so the first message can take about 30-60 seconds. Ping `/health` every 10 minutes with UptimeRobot (free) to keep it awake.
