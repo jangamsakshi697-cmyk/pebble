@@ -24,6 +24,11 @@
     "plugins": [
       "expo-secure-store",
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8b59298b-9a90-4579-a3b1-25a795b96911"
+      }
+    }
   }
 }
