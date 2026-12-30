@@ -1,30 +1,10 @@
 const router = require('express').Router();
 const multer = require('multer');
-
 const auth = require('../middleware/auth');
 const Message = require('../models/Message');
 const Image = require('../models/Image');
 const Conversation = require('../models/Conversation');
 router.use(auth);
-
-const dir = path.join(__dirname, '../../uploads');
-fs.mkdirSync(dir, { recursive: true });
-const upload = multer({
-  storage: multer.diskStorage({
-    ...
-  }),
-  limits: { fileSize: 5 * 1024 * 1024 },
-});
-
-router.post('/upload', upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No file' });
-  res.json({ url: '/uploads/' + req.file.filename });
-});
-
-router.post('/upload', upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No file' });
-  res.json({ url: '/uploads/' + req.file.filename });
-});
 
 const upload = multer({
   storage: multer.memoryStorage(),
