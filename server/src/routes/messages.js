@@ -1,9 +1,9 @@
 const router = require('express').Router();
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+
 const auth = require('../middleware/auth');
 const Message = require('../models/Message');
+const Image = require('../models/Image');
 const Conversation = require('../models/Conversation');
 router.use(auth);
 
@@ -11,9 +11,7 @@ const dir = path.join(__dirname, '../../uploads');
 fs.mkdirSync(dir, { recursive: true });
 const upload = multer({
   storage: multer.diskStorage({
-    destination: dir,
-    filename: (_r, f, cb) =>
-      cb(null, Date.now() + '-' + Math.round(Math.random() * 1e6) + (path.extname(f.originalname) || '.jpg')),
+    ...
   }),
   limits: { fileSize: 5 * 1024 * 1024 },
 });
@@ -21,6 +19,31 @@ const upload = multer({
 router.post('/upload', upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file' });
   res.json({ url: '/uploads/' + req.file.filename });
+});
+
+router.post('/upload', upload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No file' });
+  res.json({ url: '/uploads/' + req.file.filename });
+});
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
+
+router.post('/upload', (req, res, next) => {
+  upload.single('image')(req, res, (err) => {
+    if (err) return res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'Image too large (max 5 MB)' : 'Upload failed' });
+    next();
+  });
+}, async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No file' });
+  const img = await Image.create({
+    data: req.file.buffer,
+    contentType: req.file.mimetype || 'image/jpeg',
+    uploader: req.userId,
+  });
+  res.json({ url: '/uploads/' + img._id });
 });
 
 router.get('/:conversationId/search', async (req, res) => {

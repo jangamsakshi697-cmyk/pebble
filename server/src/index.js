@@ -14,7 +14,14 @@ if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.get('/uploads/:id', async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).end();
+  const img = await require('./models/Image').findById(req.params.id);
+  if (!img) return res.status(404).end();
+  res.set('Content-Type', img.contentType);
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.send(img.data);
+});
 
 app.get('/', (_req, res) => res.send('Chat server running'));
 app.get('/health', (_req, res) => res.json({ ok: true }));
