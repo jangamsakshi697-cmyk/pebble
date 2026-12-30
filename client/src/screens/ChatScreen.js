@@ -1,3 +1,4 @@
+import * as ImageManipulator from 'expo-image-manipulator';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, FlatList, TouchableOpacity, Image, KeyboardAvoidingView, Alert, Keyboard } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -148,11 +149,16 @@ export default function ChatScreen({ route, navigation }) {
   const pickImage = async () => {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.6 });
     if (r.canceled) return;
-    const a = r.assets[0];
-    const form = new FormData();
-    form.append('image', { uri: a.uri, name: 'photo.jpg', type: a.mimeType || 'image/jpeg' });
-    try { const { url } = await api('/messages/upload', { method: 'POST', form }); send({ image: url }); }
-    catch (e) { alert(e.message); }
+    try {
+      const ctx = ImageManipulator.ImageManipulator.manipulate(r.assets[0].uri);
+      ctx.resize({ width: 1280 });
+      const img = await ctx.renderAsync();
+      const small = await img.saveAsync({ compress: 0.7, format: ImageManipulator.SaveFormat.JPEG });
+      const form = new FormData();
+      form.append('image', { uri: small.uri, name: 'photo.jpg', type: 'image/jpeg' });
+      const { url } = await api('/messages/upload', { method: 'POST', form });
+      send({ image: url });
+    } catch (e) { alert(e.message); }
   };
 
   const renderItem = ({ item, index }) => {
